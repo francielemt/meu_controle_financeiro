@@ -1,18 +1,13 @@
-# MEU CONTROLE FINANCEIRO
-# Projeto de Sistemas de Informação
-# Sistema simples para controlar receitas e despesas
 
 import json
 from datetime import datetime
 
 ARQUIVO = "dados.json"
 
-# Tupla com as categorias que podem ser usadas
 categorias = ("Alimentação", "Moradia", "Transporte", "Saúde",
               "Educação", "Lazer", "Salário", "Outros")
 
 
-# Carrega os dados que já foram salvos
 def carregar_dados():
     try:
         arquivo = open(ARQUIVO, "r", encoding="utf-8")
@@ -32,14 +27,12 @@ def carregar_dados():
         return []
 
 
-# Salva as movimentações no arquivo
 def salvar_dados(movimentacoes):
     arquivo = open(ARQUIVO, "w", encoding="utf-8")
     json.dump(movimentacoes, arquivo, indent=4, ensure_ascii=False)
     arquivo.close()
 
 
-# Lê uma descrição e não permite que fique vazia
 def ler_descricao():
     while True:
         descricao = input("Descrição: ").strip()
@@ -50,7 +43,6 @@ def ler_descricao():
             return descricao
 
 
-# Lê um valor e verifica se é válido
 def ler_valor():
     while True:
         texto = input("Valor: R$ ").replace(",", ".")
@@ -67,7 +59,6 @@ def ler_valor():
             print("Digite um valor numérico válido.")
 
 
-# Lê uma data e verifica se ela existe
 def ler_data():
     while True:
         data = input("Data (DD/MM/AAAA): ")
@@ -79,7 +70,6 @@ def ler_data():
             print("Data inválida. Tente novamente.")
 
 
-# Mostra as categorias e recebe a escolha
 def escolher_categoria():
     print("\nCategorias:")
 
@@ -99,7 +89,6 @@ def escolher_categoria():
             print("Digite o número da categoria.")
 
 
-# Escolhe se a despesa está paga ou pendente
 def escolher_status():
     while True:
         print("1 - Paga")
@@ -119,7 +108,6 @@ def escolher_status():
             print("Digite 1 ou 2.")
 
 
-# Gera um número para identificar cada movimentação
 def gerar_id(movimentacoes):
     maior_id = 0
 
@@ -130,7 +118,6 @@ def gerar_id(movimentacoes):
     return maior_id + 1
 
 
-# Cadastra uma receita ou uma despesa
 def cadastrar_movimentacao(movimentacoes, tipo):
     print("\n--- CADASTRAR", tipo.upper(), "---")
 
@@ -160,7 +147,6 @@ def cadastrar_movimentacao(movimentacoes, tipo):
     print("Movimentação cadastrada com sucesso!")
 
 
-# Mostra todas as movimentações cadastradas
 def consultar_movimentacoes(movimentacoes):
     print("\n--- MOVIMENTAÇÕES CADASTRADAS ---")
 
@@ -178,7 +164,6 @@ def consultar_movimentacoes(movimentacoes):
             print("Status:", mov["status"])
 
 
-# Calcula e mostra o saldo
 def consultar_saldo(movimentacoes):
     receitas = 0
     despesas = 0
@@ -202,7 +187,6 @@ def consultar_saldo(movimentacoes):
     print("Saldo: R$ %.2f" % saldo)
 
 
-# Procura uma movimentação pelo número de identificação
 def buscar_movimentacao(movimentacoes, id_procurado):
     for mov in movimentacoes:
         if mov["id"] == id_procurado:
@@ -211,7 +195,6 @@ def buscar_movimentacao(movimentacoes, id_procurado):
     return None
 
 
-# Edita uma movimentação cadastrada
 def editar_movimentacao(movimentacoes):
     print("\n--- EDITAR MOVIMENTAÇÃO ---")
 
@@ -259,7 +242,6 @@ def editar_movimentacao(movimentacoes):
     print("Movimentação alterada com sucesso!")
 
 
-# Exclui uma movimentação
 def excluir_movimentacao(movimentacoes):
     print("\n--- EXCLUIR MOVIMENTAÇÃO ---")
 
@@ -289,7 +271,6 @@ def excluir_movimentacao(movimentacoes):
             print("Exclusão cancelada.")
 
 
-# Mostra o total de despesas separado por categoria
 def consultar_categorias(movimentacoes):
     print("\n--- GASTOS POR CATEGORIA ---")
 
@@ -311,7 +292,6 @@ def consultar_categorias(movimentacoes):
             print(categoria, ": R$ %.2f" % totais[categoria])
 
 
-# Gera um relatório de acordo com o mês e o ano informados
 def relatorio_mensal(movimentacoes):
     print("\n--- RELATÓRIO MENSAL ---")
 
@@ -352,7 +332,6 @@ def relatorio_mensal(movimentacoes):
         print("Saldo do mês: R$ %.2f" % (receitas - despesas))
 
 
-# Mostra as opções do sistema
 def mostrar_menu():
     print("\n==============================")
     print("     MEU CONTROLE FINANCEIRO")
@@ -368,7 +347,6 @@ def mostrar_menu():
     print("0 - Sair")
 
 
-# Função principal do programa
 def main():
     movimentacoes = carregar_dados()
     opcao = ""
@@ -399,5 +377,4 @@ def main():
             print("Opção inválida. Tente novamente.")
 
 
-# Inicia o programa
 main()
